@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://cis2moodyr2o"]
+
+[ext_resource type="Script" uid="uid://cagjevyff8lwk" path="res://scenes/ui/animted_sprite/animated_sprite.gd" id="1_3b7hh"]
+
+[node name="AnimatedSprite" type="TextureRect"]
+stretch_mode = 5
+script = ExtResource("1_3b7hh")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

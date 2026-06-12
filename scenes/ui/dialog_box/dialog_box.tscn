@@ -1,0 +1,133 @@
+[gd_scene load_steps=10 format=3 uid="uid://npnqg6fyyme3"]
+
+[ext_resource type="Script" uid="uid://d2pnwcf6nmyfc" path="res://scenes/ui/dialog_box/dialog_box.gd" id="1_aevu0"]
+[ext_resource type="Theme" uid="uid://bos6246o5v2dg" path="res://resources/themes/ui.tres" id="1_rxu72"]
+[ext_resource type="PackedScene" uid="uid://cis2moodyr2o" path="res://scenes/ui/animted_sprite/animated_sprite.tscn" id="3_d8odm"]
+[ext_resource type="PackedScene" uid="uid://bf5bae8dvk44q" path="res://scenes/ui/dialog_box/next_arrow/next_arrow.tscn" id="3_rs2d3"]
+
+[sub_resource type="Animation" id="Animation_syej2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_aevu0"]
+resource_name = "in"
+length = 0.4
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.4),
+"transitions": PackedFloat32Array(0.732043, 2.2973976, 0.61557233),
+"update": 0,
+"values": [Vector2(0, 180), Vector2(0, -10), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_rs2d3"]
+resource_name = "out"
+length = 0.4
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.4),
+"transitions": PackedFloat32Array(1, 2.9281712, 0.61557233),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -10), Vector2(0, 180)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_c8rpi"]
+_data = {
+&"RESET": SubResource("Animation_syej2"),
+&"in": SubResource("Animation_aevu0"),
+&"out": SubResource("Animation_rs2d3")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_rxu72"]
+font_size = 32
+font_color = Color(0.28235295, 0.23137255, 0.22745098, 1)
+
+[node name="DialogBox" type="CanvasLayer"]
+script = ExtResource("1_aevu0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_c8rpi")
+}
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = -15
+
+[node name="AnimatedSprite" parent="MarginContainer/VBoxContainer" instance=ExtResource("3_d8odm")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_vertical = 8
+theme = ExtResource("1_rxu72")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+
+[node name="NextArrow" parent="MarginContainer/VBoxContainer/PanelContainer/MarginContainer/MarginContainer" instance=ExtResource("3_rs2d3")]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="NPCName" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Name"
+label_settings = SubResource("LabelSettings_rxu72")
+
+[node name="Dialog" type="RichTextLabel" parent="MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/default_color = Color(0.28235295, 0.23137255, 0.22745098, 1)
+text = "Aqui va a ir el dialogo"
+fit_content = true

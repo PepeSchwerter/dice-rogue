@@ -1,0 +1,43 @@
+[gd_resource type="Theme" load_steps=9 format=3 uid="uid://bos6246o5v2dg"]
+
+[ext_resource type="Texture2D" uid="uid://c2d6sdqya5wm4" path="res://assets/ui/dungeonui.v1.png" id="1_h0e6p"]
+[ext_resource type="FontFile" uid="uid://d0bpjiy88ewul" path="res://assets/ui/CelticTime.ttf" id="2_lfjf6"]
+[ext_resource type="Texture2D" uid="uid://dh4qjjid6yy5m" path="res://assets/ui/bar.png" id="2_nb1sn"]
+[ext_resource type="Texture2D" uid="uid://cjogq5mwwulve" path="res://assets/ui/bar_fill.png" id="3_nb1sn"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nb1sn"]
+texture = ExtResource("1_h0e6p")
+texture_margin_left = 3.0
+texture_margin_top = 2.0
+texture_margin_right = 3.0
+texture_margin_bottom = 2.0
+region_rect = Rect2(61, 109, 14, 14)
+
+[sub_resource type="FontVariation" id="FontVariation_nb1sn"]
+base_font = ExtResource("2_lfjf6")
+spacing_top = -5
+spacing_bottom = -5
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h0e6p"]
+texture = ExtResource("2_nb1sn")
+texture_margin_left = 5.0
+texture_margin_top = 3.0
+texture_margin_right = 5.0
+texture_margin_bottom = 3.0
+expand_margin_left = 5.0
+expand_margin_top = 3.0
+expand_margin_right = 5.0
+expand_margin_bottom = 3.0
+region_rect = Rect2(0, 0, 39, 9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lu1r2"]
+texture = ExtResource("3_nb1sn")
+texture_margin_right = 1.0
+
+[resource]
+default_font = ExtResource("2_lfjf6")
+default_font_size = 16
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_nb1sn")
+ProgressBar/fonts/font = SubResource("FontVariation_nb1sn")
+ProgressBar/styles/background = SubResource("StyleBoxTexture_h0e6p")
+ProgressBar/styles/fill = SubResource("StyleBoxTexture_lu1r2")

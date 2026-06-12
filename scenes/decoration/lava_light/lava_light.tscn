@@ -1,0 +1,63 @@
+[gd_scene load_steps=9 format=3 uid="uid://bf6biecg7dxfb"]
+
+[ext_resource type="Texture2D" uid="uid://vliqf4bd8hrt" path="res://assets/decoration/wall_fountain_mid_red_anim_f0.png" id="1_rm8p8"]
+[ext_resource type="Texture2D" uid="uid://bivlyeovs1j2y" path="res://assets/decoration/wall_fountain_mid_red_anim_f1.png" id="2_7um6m"]
+[ext_resource type="Texture2D" uid="uid://8tf6ox7xtfwa" path="res://assets/decoration/wall_fountain_mid_red_anim_f2.png" id="3_f4066"]
+[ext_resource type="Texture2D" uid="uid://caiybocganxmj" path="res://assets/decoration/light.png" id="4_7um6m"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1cu75"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_rm8p8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_7um6m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_f4066")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_7um6m"]
+offsets = PackedFloat32Array(0.33673468, 0.8061224)
+colors = PackedColorArray(1, 1, 1, 1, 0.29586652, 0.2958665, 0.2958665, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_f4066"]
+gradient = SubResource("Gradient_7um6m")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7um6m"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(5, 0, 0)
+direction = Vector3(0, -1, 0)
+spread = 69.042
+initial_velocity_max = 10.0
+gravity = Vector3(0, 0, 0)
+color = Color(0.73778874, 0.29164878, 9.62615e-08, 1)
+color_initial_ramp = SubResource("GradientTexture1D_f4066")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = 0.10999998
+
+[node name="LavaLight" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -8)
+sprite_frames = SubResource("SpriteFrames_1cu75")
+autoplay = "default"
+frame_progress = 0.9480068
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(0.92249066, 0.41237754, 0.14851189, 1)
+energy = 3.15
+texture = ExtResource("4_7um6m")
+texture_scale = 0.3
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+lifetime = 3.0
+randomness = 0.22
+fixed_fps = 180
+process_material = SubResource("ParticleProcessMaterial_7um6m")

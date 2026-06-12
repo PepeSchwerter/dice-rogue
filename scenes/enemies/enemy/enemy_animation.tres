@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3 uid="uid://6wnpa7t6ls7d"]
+
+[ext_resource type="Texture2D" uid="uid://dvtly8v3hbssh" path="res://assets/enemy/pumpkin_dude_idle_anim_f0.png" id="1_ovi5h"]
+[ext_resource type="Texture2D" uid="uid://cp36m3ojrt7k" path="res://assets/enemy/pumpkin_dude_idle_anim_f1.png" id="2_y6468"]
+[ext_resource type="Texture2D" uid="uid://cd01yk402m62e" path="res://assets/enemy/pumpkin_dude_idle_anim_f2.png" id="3_vg52j"]
+[ext_resource type="Texture2D" uid="uid://cp6f8uwm7jl83" path="res://assets/enemy/pumpkin_dude_idle_anim_f3.png" id="4_y10dc"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ovi5h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_y6468")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_vg52j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_y10dc")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]

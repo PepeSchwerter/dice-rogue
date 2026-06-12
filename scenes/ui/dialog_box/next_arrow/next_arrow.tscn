@@ -1,0 +1,54 @@
+[gd_scene load_steps=5 format=3 uid="uid://bf5bae8dvk44q"]
+
+[ext_resource type="Texture2D" uid="uid://iywglqo1hfh8" path="res://assets/ui/arrow.png" id="1_5occg"]
+
+[sub_resource type="Animation" id="Animation_5occg"]
+resource_name = "default"
+length = 0.8
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1.6817929, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(5, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6kdbh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gebe6"]
+_data = {
+&"RESET": SubResource("Animation_6kdbh"),
+&"default": SubResource("Animation_5occg")
+}
+
+[node name="NextArrow" type="TextureRect"]
+modulate = Color(0.28235295, 0.23137255, 0.22745098, 1)
+offset_right = 16.0
+offset_bottom = 16.0
+texture = ExtResource("1_5occg")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_gebe6")
+}
+autoplay = "default"

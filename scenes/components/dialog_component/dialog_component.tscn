@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://crewty0ihtixg"]
+
+[ext_resource type="Script" uid="uid://bwgbdt7iqm8vv" path="res://scenes/components/dialog_component/dialog_component.gd" id="1_q8mh6"]
+[ext_resource type="PackedScene" uid="uid://npnqg6fyyme3" path="res://scenes/ui/dialog_box/dialog_box.tscn" id="2_h81nj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5bb74"]
+radius = 15.0
+
+[node name="DialogComponent" type="Area2D" node_paths=PackedStringArray("dialog_box")]
+collision_layer = 0
+script = ExtResource("1_q8mh6")
+dialog_box = NodePath("DialogBox")
+dialog = Array[String](["Que pasa ql"])
+
+[node name="DialogBox" parent="." instance=ExtResource("2_h81nj")]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -9)
+shape = SubResource("CircleShape2D_5bb74")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

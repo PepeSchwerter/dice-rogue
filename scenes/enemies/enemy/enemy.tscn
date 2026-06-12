@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://d4nufe8ugycf0"]
+
+[ext_resource type="Script" uid="uid://cfsdserct85l8" path="res://scenes/enemies/enemy/enemy.gd" id="1_4b4q4"]
+[ext_resource type="SpriteFrames" uid="uid://6wnpa7t6ls7d" path="res://scenes/enemies/enemy/enemy_animation.tres" id="5_4b4q4"]
+[ext_resource type="PackedScene" uid="uid://crewty0ihtixg" path="res://scenes/components/dialog_component/dialog_component.tscn" id="7_wbf86"]
+[ext_resource type="PackedScene" uid="uid://f3jyd32uwyp4" path="res://scenes/components/key_text_component/key_text_component.tscn" id="8_b6002"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4b4q4"]
+radius = 6.0
+
+[node name="Enemy" type="StaticBody2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_4b4q4")
+
+[node name="KeyTextComponent" parent="." instance=ExtResource("8_b6002")]
+visible = false
+position = Vector2(0, -30)
+
+[node name="DialogComponent" parent="." instance=ExtResource("7_wbf86")]
+sprite_frames = ExtResource("5_4b4q4")
+dialog = Array[String](["Que pasa maestro? Todo bien por aqui.", "Estoy obligado por el juego a pelear contigo, lo siento.", "No tendre piedad.", "Chupalo"])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_4b4q4")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visuals"]
+position = Vector2(0, -12)
+sprite_frames = ExtResource("5_4b4q4")
+autoplay = "default"

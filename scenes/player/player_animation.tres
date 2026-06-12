@@ -1,0 +1,47 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3 uid="uid://bottsxspr3f5g"]
+
+[ext_resource type="Texture2D" uid="uid://cys8nyhm843sc" path="res://assets/player/knight_f_idle_anim_f0.png" id="1_sjqyr"]
+[ext_resource type="Texture2D" uid="uid://4twkmgwya1qw" path="res://assets/player/knight_f_idle_anim_f1.png" id="2_dydck"]
+[ext_resource type="Texture2D" uid="uid://but52daj7jc60" path="res://assets/player/knight_f_idle_anim_f2.png" id="3_iq2rr"]
+[ext_resource type="Texture2D" uid="uid://c4fr0nasi50eg" path="res://assets/player/knight_f_idle_anim_f3.png" id="4_q8c1n"]
+[ext_resource type="Texture2D" uid="uid://dbajdf2c0ogum" path="res://assets/player/knight_f_run_anim_f0.png" id="5_1ll5u"]
+[ext_resource type="Texture2D" uid="uid://txfar8f2cp6g" path="res://assets/player/knight_f_run_anim_f1.png" id="6_qyj4s"]
+[ext_resource type="Texture2D" uid="uid://bbps22itejvf8" path="res://assets/player/knight_f_run_anim_f2.png" id="7_20ops"]
+[ext_resource type="Texture2D" uid="uid://bstr7u24hbdkb" path="res://assets/player/knight_f_run_anim_f3.png" id="8_2y14b"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_sjqyr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_dydck")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_iq2rr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_q8c1n")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_1ll5u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_qyj4s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_20ops")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_2y14b")
+}],
+"loop": true,
+"name": &"run",
+"speed": 8.0
+}]
